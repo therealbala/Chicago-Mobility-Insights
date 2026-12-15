@@ -206,5 +206,4 @@ docs/
 | PDF route button disabled | Add at least two attractions and select **Plan route** |
 =======
 # Chicago-Mobility-Insights
-**Chicago Ride Insights** is a Flask-based analytics dashboard for exploring Chicago taxi trips. It visualizes fares, mileage, ride patterns, pickup hotspots, neighborhoods, and attractions using DuckDB and interactive maps. It also supports date filtering, fare estimates, and walking route planning.
->>>>>>> 106ceae460f50e4206fa645020a3a0a9336133e2
+**Chicago Ride Insights** is a Flask-based analytics dashboard for exploring Chicago taxi trips. It visualizes fares, mileage, ride patterns, pickup hotspots, neighborhoods, and attractions using DuckDB and interactive maps. It also supports date filtering, fare estimates, and walking route planning. 
