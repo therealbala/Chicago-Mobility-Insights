@@ -1,0 +1,39 @@
+# Python environments
+venv/
+.venv/
+env/
+
+# Python cache and build output
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Flask runtime output
+instance/
+.webassets-cache/
+
+# Downloaded and generated project data
+chicago_taxi/
+chicago_taxi_compact/
+chicago_parquet/
+*.json
+*.parquet
+!config.json
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Environment and secret files
+.env
+.env.*
+!.env.example

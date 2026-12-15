@@ -1,0 +1,6 @@
+{
+  "format": "parquet",
+  "start_date": "2024-01-01",
+  "threads": 200,
+  "output_dir": "data" 
+} 
