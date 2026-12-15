@@ -134,6 +134,35 @@ community areas, tips, and pickup coordinates.
 
 ---
 
+## Source details
+
+| Source | Role | Details |
+|:---|:---|:---|
+| [Chicago Data Portal - Taxi Trips (2024-)](https://data.cityofchicago.org/Transportation/Taxi-Trips-2024-/ajtu-isnz) | Trip data | Official City of Chicago taxi-trip records, beginning January 2024 |
+| [Socrata API](https://data.cityofchicago.org/resource/ajtu-isnz.json) | Data access | JSON API used by `main.py`; dataset resource ID: `ajtu-isnz` |
+| [OpenStreetMap](https://www.openstreetmap.org/) | Map tiles | Basemap tiles and map attribution |
+| [OSRM routing service](https://routing.openstreetmap.de/) | Walking routes | Foot-routing endpoint used by the route planner |
+| [Chicago attractions](static/js/map.js) | Route stops | Curated landmark, museum, park, shopping, and sports locations with individual venue links |
+
+The downloader requests daily records where `trip_start_timestamp` falls within
+each configured date and saves them as Parquet or JSON files. The dashboard
+uses the published City of Chicago dataset only; it does not independently
+verify trip reports. Taxi IDs are consistent within the source for a taxi
+medallion, trip timestamps are rounded to the nearest 15 minutes, and census
+tract or location values may be suppressed or blank to protect privacy.
+
+The source is also subject to reporting delays and gaps because some trips are
+not reported to the City. Cash tips generally may not be recorded. Walking
+distances and estimated arrival times come from the external routing service
+and can change with route availability, closures, or traffic.
+
+For earlier Chicago taxi trips, the City publishes a separate
+[Taxi Trips (2013-2023)](https://data.cityofchicago.org/Transportation/Taxi-Trips-2013-2023-/wrvz-psew)
+dataset. It has a different resource ID and is not downloaded by the current
+`main.py` configuration.
+
+---
+
 ## Reports
 
 | Report | Includes |
@@ -204,6 +233,3 @@ docs/
 | Missing dependencies | Run `python -m pip install -r requirements.txt` |
 | Routing unavailable | Check internet access to the external routing service |
 | PDF route button disabled | Add at least two attractions and select **Plan route** |
-=======
-# Chicago-Mobility-Insights
-**Chicago Ride Insights** is a Flask-based analytics dashboard for exploring Chicago taxi trips. It visualizes fares, mileage, ride patterns, pickup hotspots, neighborhoods, and attractions using DuckDB and interactive maps. It also supports date filtering, fare estimates, and walking route planning. 
