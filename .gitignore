@@ -3,7 +3,7 @@ venv/
 .venv/
 env/
 .tmp/ 
-
+git_commit_push.bat
 # Python cache and build output
 __pycache__/
 *.py[cod]
