@@ -244,13 +244,13 @@ static/
 data/
 docs/
   images/
-Owner/
-  README.md
-  SOP.md
-  Analytics.md
-  Architecture.md
-  Runbook.md
-  Data-Governance.md
+  owner/
+    README.md
+    SOP.md
+    Analytics.md
+    Architecture.md
+    Runbook.md
+    Data-Governance.md
 ```
 
 ---
@@ -269,10 +269,10 @@ Owner/
 
 ## Owner documentation
 
-Project operating documentation is available in [Owner/](Owner/):
+Project operating documentation is available in [docs/owner/](docs/owner/):
 
-- [SOP](Owner/SOP.md)
-- [Analytics guide](Owner/Analytics.md)
-- [Architecture](Owner/Architecture.md)
-- [Operations runbook](Owner/Runbook.md)
-- [Data governance](Owner/Data-Governance.md)
+- [SOP](docs/owner/SOP.md)
+- [Analytics guide](docs/owner/Analytics.md)
+- [Architecture](docs/owner/Architecture.md)
+- [Operations runbook](docs/owner/Runbook.md)
+- [Data governance](docs/owner/Data-Governance.md)
