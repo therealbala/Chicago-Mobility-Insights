@@ -3,7 +3,7 @@
 
 <div align="center">
 
-![Dashboard preview](docs/images/chicago-ride-insights.png)
+![Dashboard overview](docs/images/chicago-ride-insights-hero.png)
 
 ![Status](https://img.shields.io/badge/Status-Active-202020)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
@@ -19,6 +19,25 @@
 
 ---
 
+## Dashboard overview
+
+The dashboard is designed as a compact mobility workspace rather than a
+collection of separate reports.
+
+- **Date controls** set the analysis period and provide 14-, 30-, 90-day, and
+  complete-range shortcuts.
+- **Period highlights** summarize the typical fare, busiest hour, busiest
+  pickup area, and busiest weekday.
+- **Pickup map** combines historical taxi activity with searchable Chicago
+  attractions.
+- **Flat card layout** keeps KPIs, map controls, reports, and route planning
+  easy to scan on desktop and mobile screens.
+
+The preview above is a focused screenshot of the primary workspace; detailed
+analytics continue below the map.
+
+---
+
 ## Highlights
 
 | Analytics | Mobility planning | Reports |
@@ -26,6 +45,7 @@
 | Trips, taxis, fares, distance, duration, revenue, and tips | Attraction search, pickup map, and suggested walking route | Hourly, weekday, monthly, payment, neighborhood, and company views |
 
 - Compact **K/M** values with exact hover details
+- Downloads the 2024+ Chicago taxi dataset from the public SODA API (no API key)
 - Configurable **Parquet** or **JSON** data
 - 14, 30, 90-day and complete date-range presets
 - Segment-by-segment route and 30-day taxi fare estimates
@@ -42,7 +62,7 @@
 |:---:|:---:|:---:|:---:|
 | ![Python](https://cdn.simpleicons.org/python/3776AB)<br>**Python** | ![Parquet](https://cdn.simpleicons.org/apacheparquet/0066CC)<br>**Parquet** | ![JavaScript](https://cdn.simpleicons.org/javascript/F7DF1E)<br>**JavaScript** | ![OpenStreetMap](https://cdn.simpleicons.org/openstreetmap/7EBC6F)<br>**OpenStreetMap** |
 | ![Flask](https://cdn.simpleicons.org/flask/000000)<br>**Flask** | ![DuckDB](https://cdn.simpleicons.org/duckdb/222222)<br>**DuckDB** | ![Chart.js](https://cdn.simpleicons.org/chartdotjs/EF4444)<br>**Chart.js** | ![Leaflet](https://cdn.simpleicons.org/leaflet/199900)<br>**Leaflet** |
-| ![PowerShell](https://cdn.simpleicons.org/powershell/5391FE)<br>**PowerShell** | ![JSON](https://cdn.simpleicons.org/json/222222)<br>**JSON** | ![HTML5](https://cdn.simpleicons.org/html5/E34F26)<br>**HTML5** | ![Google Fonts](https://cdn.simpleicons.org/googlefonts/4285F4)<br>**Google Sans** |
+| ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)<br>**PowerShell** | ![JSON](https://cdn.simpleicons.org/json/222222)<br>**JSON** | ![HTML5](https://cdn.simpleicons.org/html5/E34F26)<br>**HTML5** | ![Google Fonts](https://cdn.simpleicons.org/googlefonts/4285F4)<br>**DM Sans + Manrope** |
 
 </div>
 
@@ -80,26 +100,36 @@ python run.py
 
 ## Configuration
 
-Edit `config.json`:
+Set the downloader options in the project-root `config.json`:
 
 ```json
 {
   "format": "parquet",
   "start_date": "2024-01-01",
-  "threads": 200,
+  "threads": 4,
   "output_dir": "data"
 }
 ```
 
-| Format | Saved location |
+| Setting | Description |
 |:---|:---|
-| `parquet` | `output_dir/YYYY/MM/YYYY-MM-DD.parquet` |
-| `json(pretty)` / `pretty` | Pretty daily JSON |
-| `json` / `compact` | Compact daily JSON |
+| `format` | Output format: `parquet` (recommended), `json`, or `pretty` (`json(pretty)` is also accepted). |
+| `start_date` | First day to download, inclusive, in `YYYY-MM-DD` format. The currently enabled dataset starts on January 1, 2024. |
+| `threads` | Requested downloader workers. The downloader caps this at **4** and spaces API calls by at least 0.5 seconds to reduce rate limiting. |
+| `output_dir` | Required destination folder. Relative paths are resolved from the project directory; absolute paths are also supported. |
 
-- Relative `output_dir` paths resolve from the project directory.
-- `DOWNLOAD_FORMAT` can override the configured format.
-- A missing `config.json` or `output_dir` prevents data startup.
+Daily files are saved under `output_dir/YYYY/MM/`. Parquet uses `.parquet`;
+both JSON options use `.json`. `pretty` formats JSON for readability, while
+`json` writes compact files. Each day is fetched in ordered pages of up to
+50,000 rows (the current `PAGE_SIZE`) until all records are retrieved. The
+terminal progress bar shows completed days, records fetched, skipped files,
+failures, and the active page.
+Existing daily files are skipped, so rerunning after a failure retries dates
+that were not saved.
+
+Set `DOWNLOAD_FORMAT` in the environment to override the `format` value without
+editing `config.json`. The configuration file must exist and specify a
+non-empty `output_dir` before the downloader can start.
 
 ---
 
@@ -139,7 +169,8 @@ community areas, tips, and pickup coordinates.
 | Source | Role | Details |
 |:---|:---|:---|
 | [Chicago Data Portal - Taxi Trips (2024-)](https://data.cityofchicago.org/Transportation/Taxi-Trips-2024-/ajtu-isnz) | Trip data | Official City of Chicago taxi-trip records, beginning January 2024 |
-| [Socrata API](https://data.cityofchicago.org/resource/ajtu-isnz.json) | Data access | JSON API used by `main.py`; dataset resource ID: `ajtu-isnz` |
+| [Chicago Data Portal - Taxi Trips (2013-2023)](https://data.cityofchicago.org/Transportation/Taxi-Trips-2013-2023-/wrvz-psew) | Historical trip data | Official City of Chicago taxi-trip records through December 2023; not currently enabled in the downloader |
+| [Socrata API](https://data.cityofchicago.org/resource/ajtu-isnz.json) | Data access | Public JSON endpoint used by `main.py`; no API key required |
 | [OpenStreetMap](https://www.openstreetmap.org/) | Map tiles | Basemap tiles and map attribution |
 | [OSRM routing service](https://routing.openstreetmap.de/) | Walking routes | Foot-routing endpoint used by the route planner |
 | [Chicago attractions](static/js/map.js) | Route stops | Curated landmark, museum, park, shopping, and sports locations with individual venue links |
@@ -156,10 +187,9 @@ not reported to the City. Cash tips generally may not be recorded. Walking
 distances and estimated arrival times come from the external routing service
 and can change with route availability, closures, or traffic.
 
-For earlier Chicago taxi trips, the City publishes a separate
-[Taxi Trips (2013-2023)](https://data.cityofchicago.org/Transportation/Taxi-Trips-2013-2023-/wrvz-psew)
-dataset. It has a different resource ID and is not downloaded by the current
-`main.py` configuration.
+The downloader currently uses [Taxi Trips (2024+)](
+https://data.cityofchicago.org/Transportation/Taxi-Trips-2024-/ajtu-isnz/about_data).
+The historical 2013–2023 dataset is not currently enabled in the downloader.
 
 ---
 
@@ -220,6 +250,13 @@ static/
 data/
 docs/
   images/
+Owner/
+  README.md
+  SOP.md
+  Analytics.md
+  Architecture.md
+  Runbook.md
+  Data-Governance.md
 ```
 
 ---
@@ -233,3 +270,15 @@ docs/
 | Missing dependencies | Run `python -m pip install -r requirements.txt` |
 | Routing unavailable | Check internet access to the external routing service |
 | PDF route button disabled | Add at least two attractions and select **Plan route** |
+
+---
+
+## Owner documentation
+
+Project operating documentation is available in [Owner/](Owner/):
+
+- [SOP](Owner/SOP.md)
+- [Analytics guide](Owner/Analytics.md)
+- [Architecture](Owner/Architecture.md)
+- [Operations runbook](Owner/Runbook.md)
+- [Data governance](Owner/Data-Governance.md)

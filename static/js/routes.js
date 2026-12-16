@@ -330,7 +330,7 @@ async function buildRoute() {
             route.geometry,
             {
                 style: {
-                    color: "#b42318",
+                    color: "#ff6b5e",
                     weight: 5,
                     opacity: 0.85
                 }

@@ -68,9 +68,10 @@ function renderInsights(items) {
     const root = document.getElementById("insight-grid");
     root.replaceChildren();
 
-    (items || []).forEach(item => {
+    (items || []).forEach((item, index) => {
         const card = document.createElement("article");
         card.className = "insight";
+        card.style.setProperty("--delay", `${index * 90}ms`);
 
         const title = document.createElement("span");
         title.textContent = item.title;
@@ -93,9 +94,9 @@ function drawDashboardCharts(data) {
     }
 
     Chart.defaults.font.family =
-        "Google Sans, Segoe UI, system-ui, sans-serif";
+        "DM Sans, Segoe UI, system-ui, sans-serif";
     Chart.defaults.font.size = 11;
-    Chart.defaults.color = "#666666";
+    Chart.defaults.color = "#667188";
 
     const hourlyLabels = data.hourly.map(
         x => String(x.hour).padStart(2, "0") + ":00"
@@ -108,13 +109,13 @@ function drawDashboardCharts(data) {
             datasets: [{
                 label: "Pickup trips",
                 data: data.hourly.map(x => x.trips),
-                borderColor: "#202020",
-                backgroundColor: "rgba(32, 32, 32, 0.08)",
+                borderColor: "#ff6b5e",
+                backgroundColor: "rgba(255, 107, 94, 0.10)",
                 borderWidth: 2,
                 pointRadius: 2,
                 pointHoverRadius: 4,
                 pointBackgroundColor: "#ffffff",
-                pointBorderColor: "#202020",
+                pointBorderColor: "#ff6b5e",
                 fill: true,
                 tension: 0.38,
                 cubicInterpolationMode: "monotone"
@@ -123,6 +124,10 @@ function drawDashboardCharts(data) {
         options: {
             responsive: false,
             maintainAspectRatio: false,
+            animation: {
+                duration: 900,
+                easing: "easeOutQuart"
+            },
             interaction: {
                 intersect: false,
                 mode: "index"
@@ -130,10 +135,11 @@ function drawDashboardCharts(data) {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: "#202020",
+                    backgroundColor: "#15233a",
                     titleFont: { weight: "600" },
                     padding: 10,
-                    cornerRadius: 0
+                    cornerRadius: 8,
+                    displayColors: false
                 }
             },
             scales: {
@@ -165,7 +171,7 @@ function drawDashboardCharts(data) {
             datasets: [{
                 label: "Pickup trips",
                 data: data.areas.map(x => x.value),
-                backgroundColor: "#202020",
+                backgroundColor: "#15233a",
                 borderWidth: 0,
                 borderRadius: 0,
                 barPercentage: 0.72,
@@ -179,7 +185,7 @@ function drawDashboardCharts(data) {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: "#202020",
+                    backgroundColor: "#15233a",
                     padding: 10,
                     cornerRadius: 0
                 }
@@ -210,7 +216,7 @@ function drawDashboardCharts(data) {
             datasets: [{
                 label: "Trips",
                 data: weekdayNames.map((_, index) => weekdayMap.get(index) || 0),
-                backgroundColor: "#202020",
+                backgroundColor: "#15233a",
                 borderWidth: 0,
                 borderRadius: 0
             }]
@@ -237,7 +243,7 @@ function drawDashboardCharts(data) {
             labels: data.payments.map(x => x.name),
             datasets: [{
                 data: data.payments.map(x => x.value),
-                backgroundColor: ["#202020", "#666666", "#999999", "#bdbdbd", "#dddddd", "#ededed"],
+                backgroundColor: ["#15233a", "#ff6b5e", "#1eb8c9", "#55c5a3", "#f4b95f", "#abb5c7"],
                 borderWidth: 2,
                 borderColor: "#ffffff"
             }]
@@ -259,12 +265,12 @@ function drawDashboardCharts(data) {
             datasets: [{
                 label: "Trips",
                 data: data.monthly.map(x => x.value),
-                borderColor: "#202020",
-                backgroundColor: "rgba(32, 32, 32, 0.06)",
+                borderColor: "#15233a",
+                backgroundColor: "rgba(30, 184, 201, 0.08)",
                 borderWidth: 2,
                 pointRadius: 3,
                 pointBackgroundColor: "#ffffff",
-                pointBorderColor: "#202020",
+                pointBorderColor: "#15233a",
                 fill: true,
                 tension: 0.35
             }]
@@ -292,7 +298,7 @@ function drawDashboardCharts(data) {
             datasets: [{
                 label: "Trips",
                 data: data.companies.map(x => x.value),
-                backgroundColor: "#202020",
+                backgroundColor: "#55c5a3",
                 borderWidth: 0,
                 borderRadius: 0
             }]

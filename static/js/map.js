@@ -249,11 +249,11 @@ function renderHotspots(points) {
         let color;
 
         if (ratio > 0.7) {
-            color = "#b42318";
+            color = "#ff6b5e";
         } else if (ratio > 0.4) {
-            color = "#d97706";
+            color = "#f4b95f";
         } else {
-            color = "#1d4e89";
+            color = "#1eb8c9";
         }
 
         const radius = 4 + 14 * Math.sqrt(ratio);

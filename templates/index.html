@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
           rel="stylesheet">
     <link rel="stylesheet"
           href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -27,6 +27,7 @@
                 <span></span>
             </span>
             <div>
+                <div class="brand-kicker"><i></i> Chicago transit intelligence</div>
                 <h1>Chicago Mobility Insights</h1>
                 <p>Explore attractions, pickup activity, fares, and walking routes</p>
             </div>
@@ -64,6 +65,13 @@
         <button id="apply" class="button primary">Update</button>
     </section>
 
+    <section class="data-heading">
+        <div>
+            <span class="eyebrow">At a glance</span>
+            <h2>Selected period pulse</h2>
+        </div>
+        <span class="range-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+    </section>
     <section id="insight-grid" class="insight-grid" aria-live="polite"></section>
 
     <section class="map-layout">
