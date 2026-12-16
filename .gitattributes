@@ -1,2 +1,2 @@
 # Exclude all JavaScript files from language statistics
-*.js linguist-detectable=false
+*.js linguist-vendored=true
