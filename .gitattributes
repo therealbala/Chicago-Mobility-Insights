@@ -1,1 +1,2 @@
-static/js/*.js -linguist-detectable
+# Exclude all JavaScript files from language statistics
+*.js linguist-detectable=false
