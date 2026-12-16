@@ -56,15 +56,9 @@ analytics continue below the map.
 
 ## Technology stack
 
-<div align="center">
-
-| Core | Data | Interface | Maps & Routes |
-|:---:|:---:|:---:|:---:|
-| ![Python](https://cdn.simpleicons.org/python/3776AB)<br>**Python** | ![Parquet](https://cdn.simpleicons.org/apacheparquet/0066CC)<br>**Parquet** | ![JavaScript](https://cdn.simpleicons.org/javascript/F7DF1E)<br>**JavaScript** | ![OpenStreetMap](https://cdn.simpleicons.org/openstreetmap/7EBC6F)<br>**OpenStreetMap** |
-| ![Flask](https://cdn.simpleicons.org/flask/000000)<br>**Flask** | ![DuckDB](https://cdn.simpleicons.org/duckdb/222222)<br>**DuckDB** | ![Chart.js](https://cdn.simpleicons.org/chartdotjs/EF4444)<br>**Chart.js** | ![Leaflet](https://cdn.simpleicons.org/leaflet/199900)<br>**Leaflet** |
-| ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)<br>**PowerShell** | ![JSON](https://cdn.simpleicons.org/json/222222)<br>**JSON** | ![HTML5](https://cdn.simpleicons.org/html5/E34F26)<br>**HTML5** | ![Google Fonts](https://cdn.simpleicons.org/googlefonts/4285F4)<br>**DM Sans + Manrope** |
-
-</div>
+| <small>Core</small> | <small>Data</small> | <small>Interface</small> | <small>Maps & Routes</small> |
+|:---|:---|:---|:---|
+| <small><img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="14" height="14"> Python · <img src="https://cdn.simpleicons.org/flask/000000" alt="" width="14" height="14"> Flask · <img src="https://cdn.simpleicons.org/powershell/5391FE" alt="" width="14" height="14"> PowerShell</small> | <small><img src="https://cdn.simpleicons.org/duckdb/222222" alt="" width="14" height="14"> DuckDB · <img src="https://cdn.simpleicons.org/apacheparquet/0066CC" alt="" width="14" height="14"> Parquet · <img src="https://cdn.simpleicons.org/json/222222" alt="" width="14" height="14"> JSON</small> | <small><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" width="14" height="14"> JavaScript · <img src="https://cdn.simpleicons.org/html5/E34F26" alt="" width="14" height="14"> HTML/CSS · <img src="https://cdn.simpleicons.org/chartdotjs/EF4444" alt="" width="14" height="14"> Chart.js · DM Sans + Manrope</small> | <small><img src="https://cdn.simpleicons.org/leaflet/199900" alt="" width="14" height="14"> Leaflet · <img src="https://cdn.simpleicons.org/openstreetmap/7EBC6F" alt="" width="14" height="14"> OpenStreetMap · OSRM</small> |
 
 ---
 
