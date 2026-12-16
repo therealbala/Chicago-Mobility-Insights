@@ -1,2 +1,3 @@
 # Exclude all JavaScript files from language statistics
 *.js linguist-vendored=true 
+*.css linguist-vendored=true 
